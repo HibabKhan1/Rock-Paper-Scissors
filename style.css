@@ -1,0 +1,336 @@
+*{
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+h1{
+    background-color: #1e1e2f;
+    color: #00ffc6;
+    height: 3rem;
+    line-height: 3rem; /*ye heading text ko vertically centre mai align krdega */
+}
+.choice{
+    height: 165px;
+    width: 165px;
+    justify-content: center;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+}
+.choice:hover{
+    cursor: pointer;
+    background-color: #845EC2;
+}
+img{
+    height: 150px;
+    width: 150px;
+    border-radius: 50%;
+    object-fit: cover; /*isse ye hoga k image jo thori stretch ya ajeeb si dikhrhi hogi thori normal lgegi */
+}
+.choices{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;  /* ✅ Wrap items on small screens */
+    gap: 3rem;
+    margin-top: 1.5rem;
+}
+.score-board{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;  /* ✅ Makes scores stack if needed */
+    gap: 5rem;
+    margin-top: 1.5rem;
+    font-size: 2rem;
+}
+#user-score,#comp-score{
+    font-size: 4rem;
+    color: #F9F871;
+}
+.msg-container{
+    margin-top: 1.5rem;
+    padding: 0 1rem;  /* ✅ Padding to prevent overflow */
+}
+#msg{
+    background-color: #845EC2;
+    color: #f0f0f0;
+    display: inline-block;
+    border-radius: 1.25rem;
+    padding: .75rem;
+    font-size: 1rem;
+    max-width: 90vw;
+    word-wrap: break-word;
+    line-height: 1.4;
+}
+#game {
+    display: none;
+    min-height: 100vh;
+    background: 
+      linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('images/rps1.jpg') no-repeat center center/cover;
+    padding: 2rem 1rem;
+    background-size: cover;
+    color: #eaeaea;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background-color: #1e1e2f;
+}
+
+.intro-container {
+    position: relative;
+    text-align: center;
+    background-color: #1e1e2f;
+    border-radius: 20px;
+    box-shadow: 0 0 30px #00ffc6;
+    padding: 2rem;
+    max-width: 500px;
+    width: 90%; /* Ensures it fits in small screens too */
+    margin: 3rem auto; /* Auto centers it */
+}
+
+.intro-img {
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 15px #845EC2;
+}
+.intro-heading {
+    font-size: 2.5rem;
+    color: #00ffc6;
+    margin-bottom: 1.5rem;
+    text-shadow: 1px 1px 2px #000;
+}
+
+.play-btn {
+    background-color: #845EC2;
+    color: #f0f0f0;
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.2rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.play-btn:hover {
+    transform: scale(1.05);
+    background-color: #00ffc6;
+    color: #1e1e2f;
+}
+
+/* -------------------------------- */
+/* 🎉 Add-on Stylish Enhancements */
+/* -------------------------------- */
+
+.choice:hover {
+    box-shadow: 0 0 20px #00ffc6;
+    transition: all 0.3s ease;
+}
+
+#game {
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.play-btn {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 #845EC2; }
+    70% { box-shadow: 0 0 0 10px rgba(132, 94, 194, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(132, 94, 194, 0); }
+}
+
+.score-board {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease;
+}
+.score-board:hover {
+    transform: translateY(-5px);
+}
+
+.intro-img {
+    animation: bounce 1s ease;
+}
+
+@keyframes bounce {
+    0% { transform: translateY(-20px); }
+    50% { transform: translateY(5px); }
+    100% { transform: translateY(0); }
+}
+.msg-container1 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 2rem;
+    transition: all 0.3s ease-in-out;
+}
+
+#msg1 {
+    color: #00FFAB;
+    font-size: 6vmin;
+    font-weight: bold;
+    text-shadow: 0 0 20px #00FFAB, 0 0 40px #00FFAB;
+    animation: popIn 0.6s ease forwards;
+}
+
+@keyframes popIn {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+#new-btn {
+    padding: 1rem 2rem;
+    font-size: 1.75rem;
+    background: linear-gradient(135deg, #00C9A7, #00FFAB);
+    color: #1E1E2F;
+    border: none;
+    border-radius: 1rem;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 255, 171, 0.4);
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+#new-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #00B28F, #00FFAB);
+}
+
+/* Optional confetti container styling if you use confetti.js or canvas */
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9;
+}
+
+.hide {
+    display: none;
+}
+
+.win-note {
+    margin-top: 1.5rem;
+    font-size: 1.2rem;
+    color: #FFDEB4;
+    font-weight: 500;
+}
+
+.restart-btn {
+    margin-top: 1rem;
+    background-color: #845EC2;
+    color: #f0f0f0;
+    border: none;
+    padding: 0.5rem 1.5rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.restart-btn:hover {
+    background-color: #00ffc6;
+    color: #1e1e2f;
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.5rem;
+        height: auto;
+        padding: 0.75rem;
+    }
+    .intro-heading {
+        font-size: 2rem;
+    }
+
+    .play-btn {
+        font-size: 1rem;
+        padding: 0.75rem 1.25rem;
+    }
+
+    #msg1 {
+        font-size: 5vmin;
+    }
+
+    #msg {
+        font-size: 0.9rem;
+        padding: 0.5rem;
+    }
+
+    .intro-container {
+        margin: 1rem auto;
+        padding:1rem 0rem;
+    }
+
+    .intro-img {
+        max-height: 180px;
+    }
+
+    .score-board {
+        font-size: 1.5rem;
+        gap: 2rem;
+    }
+
+    .choices {
+        gap: 2rem;
+    }
+
+    .choice {
+        height: 120px;
+        width: 120px;
+    }
+
+    .choice img {
+        height: 100px;
+        width: 100px;
+    }
+}
+@media (max-width: 550px) {
+  .intro-container {
+    margin: 1rem;
+    padding: 1rem auto;
+    width: calc(100% - 2rem); /* Fits full screen minus margin */
+  }
+
+  .intro-heading {
+    font-size: 1.75rem;
+  }
+
+  .play-btn {
+    font-size: 1rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .intro-img {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
